@@ -16,12 +16,13 @@ Clang requires `OLCF_CUDA_ROOT` environment variable pointing to the CUDA instal
 
 ### Run
 Offload feature is currently implemented on `check_spo` miniapp.
-It accepts command line arguments `-g, -w, -a, -f`
+It accepts command line arguments `-g, -w, -a, -f, -i`
 ```
 -g adjusts supercell size
 -w number of walkers. Equal to the number of CPU threads if not specified.
 -f avoid transfer back data for checking. Must be used when measuring performance.
 -a tiling (cache blocking) size. Equal to the number of splines if not specified.
+-i number of iterations
 ```
 ### Benchmark example
-```OMP_NUM_THREADS=10 ./bin/check_spo -g "2 2 2" -f -w 128```
+```OMP_NUM_THREADS=10 ./bin/check_spo -g "2 2 2" -f -w 128 -i 5```
