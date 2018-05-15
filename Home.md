@@ -15,7 +15,7 @@ Currently, the offload feature is supported on XL and Clang compilers.
 Clang requires `OLCF_CUDA_ROOT` environment variable pointing to the CUDA install folder.
 
 For the moment, XL is identified as Clang by CMake, the following workaround solves the issue.
-```cmake -DCMAKE_C_COMPILER="mpixlc" -DCMAKE_CXX_COMPILER="mpixlC" -DCMAKE_C_COMPILER_ID='XL' -DCMAKE_CXX_COMPILER_ID='XL' -DENABLE_OFFLOAD=1 ..```
+```cmake -DCMAKE_CXX_COMPILER="mpixlC" -DCMAKE_CXX_COMPILER_ID='XL' -DENABLE_OFFLOAD=1 ..```
 
 ### Run
 Offload feature is currently implemented on `check_spo` miniapp.
