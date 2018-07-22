@@ -1,1 +1,1 @@
-Access most up-to-date info at [main repo](https://github.com/QMCPACK/miniqmc/wiki)
+Access most up-to-date info at [main repo](https://github.com/QMCPACK/miniqmc/wiki/OpenMP-offload)
