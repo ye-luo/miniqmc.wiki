@@ -73,10 +73,10 @@ class SPOSet
       spo_list[iw]->evaluate_v(pos_list[iw]);
   }
 }
-'''
+```
 
 E': Direct implementation class
-'''
+```
 template<typename T>
 class EinsplineSPODevice: public SPOSet
 {
