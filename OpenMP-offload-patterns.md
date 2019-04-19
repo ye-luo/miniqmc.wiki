@@ -28,7 +28,7 @@ The synchronization is imposed on the Jastrows of one WF not all tasks.
 #pragma omp parallel for
 for(int i=0; i<nw; i++)
 {
-  #pragma omp taskloop
+  #pragma omp taskloop default(shared)
   for(int j=0; j<n_components; j++)
   {
     WF[i]->Jastrows[j]->evaluate();
