@@ -39,6 +39,7 @@ Jastrow::evaluate()
 {
   #pragma omp target nowait
   {
+    // asynchronous offload to GPU and return immediately but wait at the end of implicit taskgroup.
   }
 }
 ```
