@@ -42,4 +42,9 @@ Jastrow::evaluate()
     // asynchronous offload to GPU and return immediately but wait at the end of implicit taskgroup.
   }
 }
+
+Jastrow2::evaluate()
+{
+  // some CPU code
+}
 ```
