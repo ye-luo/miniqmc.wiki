@@ -1,3 +1,4 @@
+```
 ## Using clang
 
 module load cmake essl netlib-lapack
@@ -10,3 +11,4 @@ mkdir build_clang
 cd build_clang
 cmake -DCMAKE_CXX_COMPILER=/sw/ascent/llvm/1.0-20190225/bin/clang++ ..
 make -j8
+```
