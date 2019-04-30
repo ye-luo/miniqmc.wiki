@@ -8,6 +8,6 @@ git clone https://github.com/QMCPACK/miniqmc.git
 cd miniqmc
 mkdir build_clang
 cd build_clang
-cmake -DCMAKE_CXX_COMPILER=/sw/ascent/llvm/1.0-20190225/bin/clang++ ..
+cmake -DCMAKE_CXX_COMPILER=/ccsopen/home/gbercea/patch-compiler/obj-release/bin/clang++ ..
 make -j8
 ```
