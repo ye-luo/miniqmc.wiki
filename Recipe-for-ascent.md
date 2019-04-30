@@ -1,6 +1,5 @@
-```
 ## Using clang
-
+```
 module load cmake essl netlib-lapack
 module load llvm # this needs to be separated from the previous module load
 module load gcc # I need to switch back to gcc for the netlib-lapack module
