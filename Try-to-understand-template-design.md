@@ -89,4 +89,4 @@ class EinsplineSPODevice: public SPOSet
   }
 }
 ```
-If using inheritance, A'->E'
+If using inheritance, A'->E'. class Determinant {SPOSet* phi;} doesn't need to know about device. A derived class DeterminantCUDA can use EinsplineSPOCPU. A derived class DeterminantCPU can use EinsplineSPOCUDA. A well defined base class naturally provides device isolation.
