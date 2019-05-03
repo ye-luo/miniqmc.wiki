@@ -85,7 +85,7 @@ class EinsplineSPODevice: public SPOSet
   void
   multi_evaluate_v(const std::vector<SPOSet*>& spo_list, const std::vector<PosType>& pos_list)
   {
-    // specialized implementation for device
+    // specialized implementation for device if needed
   }
 }
 ```
