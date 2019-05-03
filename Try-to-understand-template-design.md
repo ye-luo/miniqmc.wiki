@@ -1,4 +1,4 @@
-A: Base class
+A: Base class, This is necessary since we will support not just spline SPO but also plane wave, LCAO
 ```
 class SPOSet
 {
