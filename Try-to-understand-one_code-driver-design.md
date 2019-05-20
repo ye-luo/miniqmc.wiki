@@ -1,7 +1,7 @@
 `MiniqmcDeviceFunctions<Device>` allows specialization to support device specific drivers.
 Once we allow specialization, `MiniqmcDeviceFunctions<CPU>` and `<CUDA>` are very similar to `DMC` and `DMC_CUDA` which is known bad. The flexible batching scheme has shown the possibility of supporting batching and single walker without any specialization.
 
-If a wavefunction has `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>`, what should be the appropriate `<Device>` for the driver. This issue is also carried by `Crowd<Device>`.
+If a wavefunction has `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>`, what should be the appropriate `<Device>` for the driver? This issue is also carried by `Crowd<Device>`.
 
 `Crowd` class currently flat all the call stack in the miniQMC, this is not feasible in a real application.
 
