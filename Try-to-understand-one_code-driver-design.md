@@ -86,7 +86,7 @@ void WaveFunction::flex_ratioGrad(const std::vector<WaveFunction*>& WF_list,
 ```
 The batching algorithm is selected per wavefunction component at runtime. The is more flexible than the crowd design.
 
-5. Another example is `Crowd<DT>::evaluateHessian(int iel)` and `Crowd<Devices::CUDA>::evaluateHessian(int iel)`. It works because it only computes the splines and already works at the lowest level. It is very similar to
+5. Another example is `Crowd<DT>::evaluateHessian(int iel)` and `Crowd<Devices::CUDA>::evaluateHessian(int iel)`. It works because it only computes the splines and already works at the lowest level (SPOSet). It is very similar to
 ```
 class einspline: public SPOSet
 {
