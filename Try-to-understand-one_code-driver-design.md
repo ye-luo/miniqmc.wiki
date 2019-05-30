@@ -1,7 +1,7 @@
 1. `MiniqmcDriverFunctions<Device>` allows specialization to support device specific drivers.
 Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFunctions<Devices::KOKKOS>` are very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. Do we need to allow all the freedom or we live with constraints (single driver, no template, no template specialization allowed).
 
-2. If a trial wavefunction has `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDriverFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
+2. If a trial wavefunction has `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<CUDA>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDriverFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
 
 3. `Crowd` class currently flat all the call stack in the miniQMC, how feasible it is in a real application?
 ```
@@ -43,7 +43,7 @@ void Crowd<CUDA>::evaluateRatioGrad(int iel)
 }
 ```
 The batching decision is made at Crowd level by `<DT>` at compile time by specializing `evaluateRatioGrad(int iel)`.
-which is a driver function instead of a wavefunction component function. It will be difficult to handle mixed `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>` which are known only at runtime.
+which is a driver function instead of a wavefunction component function. It will be difficult to handle mixed `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<CUDA>` which are known only at runtime.
 
 Instead in the flex batching driver, flex_ratioGrad prapagates mult_ratioGrad to each individual wavefunction component and each WaveFunctionComponent::multi_ratioGrad decides what batching algorithm to take, a fallback one or a specialized one.
 ```
