@@ -70,10 +70,16 @@ EinsplineSPODeviceImpCUDA.hpp
 EinsplineSPODeviceImpKOKKOS.hpp
 EinsplineSPO.hpp
 ```
-How to implement a fallback function which can be optionally overloaded by some device implementation.
-If I add that function in any one of C, D and E, all the other two needs to be implemented and all the implementation needs to implement that function. Then it end up with many copy of that function for implementations without need of a specialization.
+How to implement a fallback function which can be optionally overridden by some device implementation.
+If I add that function in any one of C, D and E, all the other two needs to be implemented and all the implementation needs to implement that function. Then it end up with many copy of that function for implementations without need of a specialization. This is a disadvantage of "curiously recurring template pattern" (CRTP) which D and E class implement
 
-Instead, using inheritance and fuse A and B to A' there is only two classes, one base and one derived.
+Citing wikipedia about (CRTP)
+> This technique achieves a similar effect to the use of virtual functions, without the costs (and some flexibility) of dynamic polymorphism. 
+> Consider a base class with no virtual functions. Whenever the base class calls another member function, it will always call its own base class functions. When we derive a class from this base class, we inherit all the member variables and member functions that weren't overridden (no constructors or destructors). If the derived class calls an inherited function which then calls another member function, that function will never call any derived or overridden member functions in the derived class.
+
+>However, if base class member functions use CRTP for all member function calls, the overridden functions in the derived class will be selected at compile time. This effectively emulates the virtual function call system at compile time without the costs in size or function call overhead (VTBL structures, and method lookups, multiple-inheritance VTBL machinery) at the disadvantage of not being able to make this choice at runtime. 
+
+Instead, using inheritance and fuse A and B to A' there are only two classes needed, one base and one derived.
 
 A': Fat base class.
 ```
