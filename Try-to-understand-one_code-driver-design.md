@@ -93,7 +93,6 @@ class einspline: public SPOSet
  evaluateHessian();
 }
 
-```
 class einsplineCUDA: public SPOSet
 {
  multi_evaluateHessian();
