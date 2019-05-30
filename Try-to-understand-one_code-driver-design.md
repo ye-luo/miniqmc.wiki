@@ -86,4 +86,19 @@ void WaveFunction::flex_ratioGrad(const std::vector<WaveFunction*>& WF_list,
 ```
 The batching algorithm is selected per wavefunction component at runtime. The is more flexible than the crowd design.
 
-5. `Crowd<CUDA>::calcNLPP()` is specialized and implements batching of both walker and quadrature points. Because of an implementation issue in the reference miniQMC that the call the SPOSet is exposed at the driver level, `Crowd<CUDA>::calcNLPP()` directly batches all electrons positions and compute SPO values. However, inside this implementation, there is no solution to batching Jastrow factors. Because Jastrow factor is anonymous and the Crowd design cannot propagate through call hierarchies. See details how NLPP is evaluated in QMCPACK on [wiki](https://github.com/ye-luo/qmcpack/wiki/How-does-QMCPACK-evaluate-pseudopotentials).
+5. Another example is `Crowd<DT>::evaluateHessian(int iel)` and `Crowd<Devices::CUDA>::evaluateHessian(int iel)`. It works because it only computes the splines and already works at the lowest level. It is very similar to
+```
+class einspline: public SPOSet
+{
+ evaluateHessian();
+}
+
+```
+class einsplineCUDA: public SPOSet
+{
+ multi_evaluateHessian();
+}
+```
+With a small difference that the result is stored in `Crowd<>`.
+
+6. `Crowd<CUDA>::calcNLPP()` is specialized and implements batching of both walker and quadrature points. Because of an implementation issue in the reference miniQMC that the call the SPOSet is exposed at the driver level, `Crowd<CUDA>::calcNLPP()` directly batches all electrons positions and compute SPO values. However, inside this implementation, there is no solution to batching Jastrow factors. Because Jastrow factor is anonymous and the Crowd design cannot propagate through call hierarchies. See details how NLPP is evaluated in QMCPACK on [wiki](https://github.com/ye-luo/qmcpack/wiki/How-does-QMCPACK-evaluate-pseudopotentials).
