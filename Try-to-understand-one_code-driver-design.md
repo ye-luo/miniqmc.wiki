@@ -42,8 +42,8 @@ void Crowd<CUDA>::evaluateRatioGrad(int iel)
   // specialize code.
 }
 ```
-The batching decision is made at Crowd level at compile time by specializing `evaluateRatioGrad(int iel)`.
-If we need to have implementation actually does batching, we need to specialize this driver function instead of a wavefunction component function.
+The batching decision is made at Crowd level by `<DT>` at compile time by specializing `evaluateRatioGrad(int iel)`.
+which is a driver function instead of a wavefunction component function.
 
 Instead in the flex batching driver, mult_ratioGrad is prapagated to each individual wavefunction component and each WaveFunctionComponent::multi_ratioGrad decides what batching algorithm to take, a fallback one or a specialized one.
 ```
