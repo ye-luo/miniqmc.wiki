@@ -61,11 +61,11 @@ A call to the base class goes through A->C->D->E. C and D mostly contain pass th
 Here is a list of files in one_code branch.
 ```
 EinsplineSPODevice.hpp
+EinsplineSPODeviceImp.hpp
 **EinsplineSPODeviceImpCPU.cpp
 EinsplineSPODeviceImpCPU.hpp
 **EinsplineSPODeviceImpCUDA.cpp
 EinsplineSPODeviceImpCUDA.hpp
-EinsplineSPODeviceImp.hpp
 **EinsplineSPODeviceImpKOKKOS.cpp
 EinsplineSPODeviceImpKOKKOS.hpp
 EinsplineSPO.hpp
