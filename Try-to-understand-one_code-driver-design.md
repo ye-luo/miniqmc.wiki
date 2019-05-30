@@ -19,7 +19,7 @@ Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFu
   void evaluateHessian(int iel);
   void evaluateLaplacian(int iel);
 ```
-We need to allow batching propagating through call stacks.
+We need to allow batching propagating through call stacks instead of destroying existing call stacks originated by physics.
 
 4. `void Crowd<DT>::evaluateRatioGrad(int iel)` is a function call to evaluate wavefunction ratios after and before a proposed move. The default implementation is the following
 ```
