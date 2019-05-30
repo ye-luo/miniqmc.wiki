@@ -125,4 +125,5 @@ EinsplineSPOkokkos.hpp
 `class DeterminantBase {SPOSet* phi;}` doesn't need to know about device. A derived class DeterminantCUDA can use EinsplineSPOCPU. A derived class DeterminantCPU can use EinsplineSPOCUDA. A well defined base class naturally provides device isolation.
 
 The overall question is do we need static dispatch?
+
 We know that the dynamic dispatch cost is negligible even for small problems. Dynamic dispatch facilitates fallback solutions. Dynamic dispatch is implemented by compilers while static dispatch needs to be implemented by hand using techniques like CRTP.
