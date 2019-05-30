@@ -56,9 +56,6 @@ void WaveFunction::flex_ratioGrad(const std::vector<WaveFunction*>& WF_list,
 {
   if (P_list.size() > 1)
   {
-    std::vector<valT> ratios_det(P_list.size());
-    for (int iw = 0; iw < P_list.size(); iw++)
-      grad_new[iw] = valT(0);
     if (iat < nelup)
     {
       std::vector<WaveFunctionComponent*> up_list(extract_up_list(WF_list));
@@ -69,16 +66,11 @@ void WaveFunction::flex_ratioGrad(const std::vector<WaveFunction*>& WF_list,
       std::vector<WaveFunctionComponent*> dn_list(extract_dn_list(WF_list));
       Det_dn->multi_ratioGrad(dn_list, P_list, iat, ratios_det, grad_new);
     }
-    for (int iw = 0; iw < P_list.size(); iw++)
-      ratios[iw] = ratios_det[iw];
 
     for (size_t i = 0; i < Jastrows.size(); i++)
     {
-      std::vector<valT> ratios_jas(P_list.size());
       std::vector<WaveFunctionComponent*> jas_list(extract_jas_list(WF_list, i));
       Jastrows[i]->multi_ratioGrad(jas_list, P_list, iat, ratios_jas, grad_new);
-      for (int iw = 0; iw < P_list.size(); iw++)
-        ratios[iw] *= ratios_jas[iw];
     }
   }
   else if(P_list.size()==1)
