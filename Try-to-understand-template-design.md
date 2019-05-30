@@ -75,6 +75,7 @@ If I add that function in any one of C, D and E, all the other two needs to be i
 
 Citing wikipedia about (CRTP)
 > This technique achieves a similar effect to the use of virtual functions, without the costs (and some flexibility) of dynamic polymorphism. 
+
 > Consider a base class with no virtual functions. Whenever the base class calls another member function, it will always call its own base class functions. When we derive a class from this base class, we inherit all the member variables and member functions that weren't overridden (no constructors or destructors). If the derived class calls an inherited function which then calls another member function, that function will never call any derived or overridden member functions in the derived class.
 
 >However, if base class member functions use CRTP for all member function calls, the overridden functions in the derived class will be selected at compile time. This effectively emulates the virtual function call system at compile time without the costs in size or function call overhead (VTBL structures, and method lookups, multiple-inheritance VTBL machinery) at the disadvantage of not being able to make this choice at runtime. 
