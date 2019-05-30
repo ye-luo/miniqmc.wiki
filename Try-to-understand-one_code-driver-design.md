@@ -43,7 +43,7 @@ void Crowd<CUDA>::evaluateRatioGrad(int iel)
 }
 ```
 The batching decision is made at Crowd level by `<DT>` at compile time by specializing `evaluateRatioGrad(int iel)`.
-which is a driver function instead of a wavefunction component function.
+which is a driver function instead of a wavefunction component function. How to handle mixed `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>`.
 
 Instead in the flex batching driver, mult_ratioGrad is prapagated to each individual wavefunction component and each WaveFunctionComponent::multi_ratioGrad decides what batching algorithm to take, a fallback one or a specialized one.
 ```
