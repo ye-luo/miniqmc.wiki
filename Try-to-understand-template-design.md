@@ -57,7 +57,23 @@ class EinsplineSPODeviceImp<Devices::CPU, T>
 }
 ```
 
-a call to the base class goes through A->C->D->E.
+A call to the base class goes through A->C->D->E. C and D mostly contain pass through functions.
+Here is a list of files in one_code branch.
+```
+EinsplineSPODevice.hpp
+**EinsplineSPODeviceImpCPU.cpp
+EinsplineSPODeviceImpCPU.hpp
+**EinsplineSPODeviceImpCUDA.cpp
+EinsplineSPODeviceImpCUDA.hpp
+EinsplineSPODeviceImp.hpp
+**EinsplineSPODeviceImpKOKKOS.cpp
+EinsplineSPODeviceImpKOKKOS.hpp
+EinsplineSPO.hpp
+```
+How to implement a fallback function which can be optionally overloaded by some device implementation.
+If I add that function in any one of C, D and E, all the other two needs to be implemented and all the implementation needs to implement that function. Then it end up with many copy of that function for implementations without need of a specialization.
+
+Instead, using inheritance and fuse A and B to A' there is only two classes, one base and one derived.
 
 A': Fat base class.
 ```
