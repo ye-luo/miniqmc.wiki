@@ -1,7 +1,7 @@
-1. `MiniqmcDeviceFunctions<Device>` allows specialization to support device specific drivers.
-Once we allow specialization, `MiniqmcDeviceFunctions<CPU>` and `<CUDA>` are very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. Do we need to allow all the freedom or we live with constraints (miniqmc_sync_move.cpp).
+1. `MiniqmcDriverFunctions<Device>` allows specialization to support device specific drivers.
+Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFunctions<Devices::KOKKOS>` are very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. Do we need to allow all the freedom or we live with constraints (single driver, no template, no template specialization allowed).
 
-2. If a wavefunction has `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDeviceFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
+2. If a trial wavefunction has `Jastrow<CPU>`, `Deteriminants<OMPoffload>` and `SPO<Kokkos>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDriverFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
 
 3. `Crowd` class currently flat all the call stack in the miniQMC, how feasible it is in a real application?
 ```
@@ -34,7 +34,56 @@ void Crowd<DT>::evaluateRatioGrad(int iel)
                 });
 }
 ```
-The batching decision is made at Crowd level. If we need to have implementation actually does batching, we need to specialize this driver function call. In addition, the components of wavefunction are selected at runtime, there is no chance for the driver to figure out whether to batch or not for each individual component.
-flex_ratioGrad() propagate the batching interface and leave each component to decide how to do batching.
+It loops over walker serially. If batching is needed in this function needs a specialization
+```
+template<>
+void Crowd<CUDA>::evaluateRatioGrad(int iel)
+{
+  // specialize code.
+}
+```
+The batching decision is made at Crowd level at compile time by specializing `evaluateRatioGrad(int iel)`.
+If we need to have implementation actually does batching, we need to specialize this driver function instead of a wavefunction component function.
+
+Instead in the flex batching driver, mult_ratioGrad is prapagated to each individual wavefunction component and each WaveFunctionComponent::multi_ratioGrad decides what batching algorithm to take, a fallback one or a specialized one.
+```
+void WaveFunction::flex_ratioGrad(const std::vector<WaveFunction*>& WF_list,
+                                  const std::vector<ParticleSet*>& P_list,
+                                  int iat,
+                                  std::vector<valT>& ratios,
+                                  std::vector<posT>& grad_new) const
+{
+  if (P_list.size() > 1)
+  {
+    std::vector<valT> ratios_det(P_list.size());
+    for (int iw = 0; iw < P_list.size(); iw++)
+      grad_new[iw] = valT(0);
+    if (iat < nelup)
+    {
+      std::vector<WaveFunctionComponent*> up_list(extract_up_list(WF_list));
+      Det_up->multi_ratioGrad(up_list, P_list, iat, ratios_det, grad_new);
+    }
+    else
+    {
+      std::vector<WaveFunctionComponent*> dn_list(extract_dn_list(WF_list));
+      Det_dn->multi_ratioGrad(dn_list, P_list, iat, ratios_det, grad_new);
+    }
+    for (int iw = 0; iw < P_list.size(); iw++)
+      ratios[iw] = ratios_det[iw];
+
+    for (size_t i = 0; i < Jastrows.size(); i++)
+    {
+      std::vector<valT> ratios_jas(P_list.size());
+      std::vector<WaveFunctionComponent*> jas_list(extract_jas_list(WF_list, i));
+      Jastrows[i]->multi_ratioGrad(jas_list, P_list, iat, ratios_jas, grad_new);
+      for (int iw = 0; iw < P_list.size(); iw++)
+        ratios[iw] *= ratios_jas[iw];
+    }
+  }
+  else if(P_list.size()==1)
+    ratios[0] = WF_list[0]->ratioGrad(*P_list[0], iat, grad_new[0]);
+}
+```
+The batching algorithm is selected per wavefunction component at runtime. The is more flexible than the crowd design.
 
 5. `Crowd<CUDA>::calcNLPP()` is specialized and implements batching of both walker and quadrature points. Because of an implementation issue in the reference miniQMC that the call the SPOSet is exposed at the driver level, `Crowd<CUDA>::calcNLPP()` directly batches all electrons positions and compute SPO values. However, inside this implementation, there is no solution to batching Jastrow factors. Because Jastrow factor is anonymous and the Crowd design cannot propagate through call hierarchies.
