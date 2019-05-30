@@ -39,7 +39,7 @@ It loops over walker serially. If batching is needed in this function needs a sp
 template<>
 void Crowd<CUDA>::evaluateRatioGrad(int iel)
 {
-  // specialize code.
+  // specialized code.
 }
 ```
 The batching decision is made at Crowd level by `<DT>` at compile time by specializing `evaluateRatioGrad(int iel)`.
