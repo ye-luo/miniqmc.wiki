@@ -126,4 +126,4 @@ EinsplineSPOkokkos.hpp
 
 The overall question is do we need static dispatch?
 
-We know that the dynamic dispatch cost is negligible even for small problems. Dynamic dispatch facilitates fallback solutions. Dynamic dispatch is implemented by compilers while static dispatch needs to be implemented by hand using techniques like CRTP.
+We know that the current dynamic dispatch cost in QMCPACK is negligible even for small problems. Dynamic dispatch facilitates fallback solutions. Dynamic dispatch is implemented by compilers while static dispatch needs to be implemented by hand using techniques like CRTP.
