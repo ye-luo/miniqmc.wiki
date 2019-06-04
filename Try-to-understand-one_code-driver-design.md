@@ -1,5 +1,5 @@
 1. `MiniqmcDriverFunctions<Device>` allows specialization to support device specific drivers.
-Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFunctions<Devices::KOKKOS>` will be very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. This goes against a single code path we need.
+Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFunctions<Devices::CUDA>` will be very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. This goes against a single code path we need.
 Do we need to allow all the freedom or we live with constraints (single driver, no template, no template specialization allowed).
 
 2. If a trial wavefunction (we currently have in QMCPACK) has `Jastrow<CPU>`, `Deteriminants<CUDA>` and `SPO<OpenMPoffload>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDriverFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
