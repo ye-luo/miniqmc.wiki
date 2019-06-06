@@ -52,6 +52,10 @@ MultiEvaluateSPO<SpoSet<LCAO,...>, Devices::CUDA>::multi_evaluate_v(const std::v
 using evalSPOS = MultiEvalueSPO<SPOSET,DEVICE>;
 evalSPOS::multi_evaluate_v(spo_list, pos, values);
 ```
+YL: Currently, we have SPOSet represents Einspline, LCAO, Plain wave and Composite SPO + others. SPO basis is not always needed and thus SPOBASIS can not be a base class template parameter.
+
+If we don't use a base class to represent all these cases. DiracDeterimnant needs <SPOTYPE> template parameter and then  it needs to be compiled for each SPOTYPE. The upper side, DiracDeterimnant can be specialized since SPOTYPE is known. However, supporting DiracDeterimnant<Einspline<OMPOFFLOAD>, CUDA> will be very tricky and needs specialization. 
+Instead if we give up some flexibility assuming DiracDeterimnant only know the base class, less specialization will be needed.
 
 B: Intermediate base class. Why is this separated from the base class?
 ```
