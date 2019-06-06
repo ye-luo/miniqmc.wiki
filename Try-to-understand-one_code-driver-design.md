@@ -2,7 +2,11 @@
 Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFunctions<Devices::CUDA>` will be very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. This goes against a single code path we need.
 Do we need to allow all the freedom or we live with constraints (single driver, no template, no template specialization allowed).
 
+PD: I think the problem was actually people just not working in the same source i.e. in personal forks and a serious lack of collaboration in the code. As far as what a single source path means, I totally disagree. I think clear generic code and easy minimal specialization when its necessary is much easier to write and maintain that a code that defies specialization and tries to apply the same solution with the same degree of specialization everywhere.
+
 2. If a trial wavefunction (we currently have in QMCPACK) has `Jastrow<CPU>`, `Deteriminants<CUDA>` and `SPO<OpenMPoffload>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDriverFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
+ 
+PD: I think it would be cool for the driver to instantiate a graph of wavefunction components and basis functions. But I think our architecture immature enough and our needs simple enough that one enum will do. I would call your QMCPACK implementation OMPOFFLOAD. 
 
 3. `Crowd` class currently flattens all the call stacks in the miniQMC, how feasible it is in a real application?
 ```
@@ -21,6 +25,8 @@ Do we need to allow all the freedom or we live with constraints (single driver, 
   void evaluateLaplacian(int iel);
 ```
 We need to allow batching propagating through call stacks instead of destroying existing call stacks originated by physics.
+
+PD:  I think the call stack should be much flatter even for the single eval CPU path. There is of course a graph of computations done for each walker but the objects literally being that graph makes the whole code less clear to me, that includes which physics are actually part of a run. These dependencies are a real issue with the code.
 
 4. `void Crowd<DT>::evaluateRatioGrad(int iel)` is a function call to evaluate wavefunction ratios after a proposed move. The default implementation is the following
 ```
@@ -94,3 +100,7 @@ class einsplineCUDA: public SPOSet
 With a small difference that the result is stored in `Crowd<>`.
 
 6. `Crowd<CUDA>::calcNLPP()` is specialized and implements batching of both walker and quadrature points. Because of an implementation issue in the reference miniQMC that the call the SPOSet is exposed at the driver level, `Crowd<CUDA>::calcNLPP()` directly batches all electrons positions and compute SPO values. This can work because SPO evaluation is already the bottom level. Inside `Crowd<CUDA>::calcNLPP()`, there is no solution to batching Jastrow factors this is because Crowd design cannot propagate through call stacks and can't support making a batching decision at runtime. See details how NLPP is evaluated in QMCPACK on [wiki](https://github.com/ye-luo/qmcpack/wiki/How-does-QMCPACK-evaluate-pseudopotentials). Walker batching does require passing through multiple call levels and it is a challenge for the crowd design.
+
+PD: I'm tired of the moving goal posts, its going to be very hard to write good, clear, accelerator code without something at the crowd scope. Yes it will be more involved in QMCPACK, but its a process. 
+
+Deep call stacks and inheritance trees have been found harmful in many projects over many years. I think they are a bad smell in QMCPACK. I doubt its going to be possible to surface a good design in this code until the architecture starts to unwind and allow some space.
