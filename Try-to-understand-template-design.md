@@ -7,7 +7,8 @@ class SPOSet
   multi_evaluate_v(const std::vector<SPOSet*>& spo_list, const std::vector<PosType>& pos_list) = 0;
 }
 ```
-I was refactoring and merging existing implementation as well as trying not to completely change the structure in one go. I was aiming at something like this:
+I actually don't like the base class at all and don't agree its necessary. I was refactoring and merging existing implementation so in this pass kept it. I was not trying to completely change the structure in one go I was hoping to merge to develop and get us working together. I was aiming at something like this:
+
 ```C++
 template<SPOBasis SPOBASIS, typename PRECISION, typename VALUETYPE>
 class SPOSet
