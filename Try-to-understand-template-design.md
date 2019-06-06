@@ -7,6 +7,46 @@ class SPOSet
   multi_evaluate_v(const std::vector<SPOSet*>& spo_list, const std::vector<PosType>& pos_list) = 0;
 }
 ```
+I was refactoring and merging existing implementation as well as trying not to completely change the structure in one go. I was aiming at something like this:
+```C++
+template<SPOBasis SPOBASIS, typename PRECISION, typename VALUETYPE>
+class SPOSet
+{
+public:
+using... explicitly define right here what Position type etc are and how they relate to the SPOSet's PRECISION and VALUETYPE
+VALUETYPE evaluate_v(PosType p);
+...
+private:
+SPOBASIS basis;
+}
+
+//You need this fat functor if you want organization of specialization around device to be clear.
+//You could alternatively pass a tag to a templated function.  Ultimately that might be better.
+template <class SPOSET, Devices DEVICE>
+class MultiEvaluateSPO
+{
+using ValueType = typename SPOSET::ValueType;
+using PositionType = typename SPOSET::PositionType;
+
+void multi_evaluate_v(const std::vector<SPOSET>& spo_list, std::vector<PositionType>& pos, std::vector<ValueType>& values)
+{
+  ...generic implementation something like ...
+  for i
+  {
+    values[i] = spo_list[i].evaluate_v(pos[i]);
+  }
+}
+
+}
+
+template<>
+MultiEvaluateSPO<SpoSet<LCAO,...>, Devices::CUDA>::multi_evaluate_v(const std::vector<SpoSet<LCAO,...>>& spo_list,
+                                                                const std::vector<SpoSet<LCAO,...>::PositionType>& pos,
+                                                                std::vector<SpoSet<LCAO,...>::ValueType>& values)
+{
+...batched CUDA code
+}
+```
 
 B: Intermediate base class. Why is this separated from the base class?
 ```
@@ -23,6 +63,7 @@ class SPOSetImp : public SPOSet
   }
 }
 ```
+It only exists to support the original CPU multieval which I should have finished deleting then removed this. Initially I didn't delete your multi_evaluates just factored them out. 
 
 C: Derived class.
 ```
@@ -35,6 +76,7 @@ public:
   { einspline_spo_device.evaluate_v(p); }
 }
 ```
+Would have contained code not related to device and shared between implementations,  I'd rather do this by default implementations of methods now.
 
 D: Implementation interface
 ```
@@ -45,6 +87,8 @@ class EinsplineSPODevice
   DEVICEIMP& impl() { return *static_cast<DEVICEIMP*>(this); }
 }
 ```
+
+Not much point this this with EinsplineSPO above.  I'd remove them both now. But it helped in refactoring which I did not bother to complete.
 
 E: Implementation class
 ```
@@ -70,6 +114,9 @@ EinsplineSPODeviceImpCUDA.hpp
 EinsplineSPODeviceImpKOKKOS.hpp
 EinsplineSPO.hpp
 ```
+
+SPOSet<Einspline>
+Multi
 How to implement a fallback function which can be optionally overridden by some device implementation.
 If I add that function in any one of C, D and E, all the other two needs to be implemented and all the implementation needs to implement that function. Then it end up with many copy of that function for implementations without need of a specialization. This is a disadvantage of "curiously recurring template pattern" (CRTP) which D and E class implement
 
