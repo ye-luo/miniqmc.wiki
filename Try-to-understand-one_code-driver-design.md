@@ -32,6 +32,8 @@ We need to allow batching propagating through call stacks instead of destroying 
 
 PD:  I think the call stack should be much flatter even for the single eval CPU path. There is of course a graph of computations done for each walker but the objects literally being that graph makes the whole code less clear to me, that includes which physics are actually part of a run. These dependencies are a real issue with the code.
 
+YL: To access the energy, you need to evaluate Hamiltonian which has many pieces. The kinetic and NLPP needs Wavefunctions and the Wavefunciton has determinants and Jastrows. To evaluate the determinants, SPO evaluation is needed. This hierarchy of the physics formula.
+
 4. `void Crowd<DT>::evaluateRatioGrad(int iel)` is a function call to evaluate wavefunction ratios after a proposed move. The default implementation is the following
 ```
 template<Devices DT>
