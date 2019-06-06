@@ -7,8 +7,8 @@ class SPOSet
   multi_evaluate_v(const std::vector<SPOSet*>& spo_list, const std::vector<PosType>& pos_list) = 0;
 }
 ```
-I actually don't like the base class at all and don't agree its necessary. I was refactoring and merging existing implementation so in this pass kept it. I was not trying to completely change the structure in one go I was hoping to merge to develop and get us working together. I was aiming at something like this:
 
+PD: I actually don't like the base class at all and don't agree its necessary. I was refactoring and merging existing implementation so in this pass kept it. I was not trying to completely change the structure in one go I was hoping to merge to develop and get us working together. I was aiming at something like this:
 ```C++
 template<SPOBasis SPOBASIS, typename PRECISION, typename VALUETYPE>
 class SPOSet
@@ -47,6 +47,10 @@ MultiEvaluateSPO<SpoSet<LCAO,...>, Devices::CUDA>::multi_evaluate_v(const std::v
 {
 ...batched CUDA code
 }
+
+//In the driver
+using evalSPOS = MultiEvalueSPO<SPOSET,DEVICE>;
+evalSPOS::multi_evaluate_v(spo_list, pos, values);
 ```
 
 B: Intermediate base class. Why is this separated from the base class?
@@ -64,7 +68,7 @@ class SPOSetImp : public SPOSet
   }
 }
 ```
-It only exists to support the original CPU multieval which I should have finished deleting then removed this. Initially I didn't delete your multi_evaluates just factored them out. 
+PD: It only exists to support the original CPU multieval which I should have finished deleting then removed this. Initially I didn't delete the multi_evaluates just factored them out. 
 
 C: Derived class.
 ```
@@ -77,7 +81,7 @@ public:
   { einspline_spo_device.evaluate_v(p); }
 }
 ```
-Would have contained code not related to device and shared between implementations,  I'd rather do this by default implementations of methods now.
+PD: Would have contained code not related to device and shared between implementations in this case almost nothing,  I'd rather do this by default implementations of methods now.
 
 D: Implementation interface
 ```
@@ -89,7 +93,7 @@ class EinsplineSPODevice
 }
 ```
 
-Not much point this this with EinsplineSPO above.  I'd remove them both now. But it helped in refactoring which I did not bother to complete.
+PD: True no point to this with EinsplineSPO above. Does enforce interface for devices but so do errors if a function is missing at compilation time. 
 
 E: Implementation class
 ```
