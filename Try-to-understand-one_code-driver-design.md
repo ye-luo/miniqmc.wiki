@@ -106,3 +106,5 @@ PD: I'm tired of the moving goal posts, its going to be very hard to write good,
 Deep call stacks and inheritance trees have been found harmful in many projects over many years. I think they are a bad smell in QMCPACK. I doubt its going to be possible to surface a good design in this code until the architecture starts to unwind and allow some space.
 
 YL: We are refactoring miniQMC with QMCPACK in mind because it is designing miniQMC for QMCPACK. Unfortunately, we can't carry everything from QMCPACK to miniQMC. Plus, we need to understand that it is always a moving target since QMCPACK is also being developed in parallel to miniQMC and new requirement may emerge. If there is a challenge from QMCPACK needs, we need to address it. I do agree that some crowd scope is needed but this is often tied to a particular programming model and must be pushed down. I prefer it below WaveFunctionCompoment. Not in the driver level.
+
+There is always a balance using a certain level hierarchy to achieve flexibility and code reuse. Currently the Crowd show no support to hierarchy at all.
