@@ -1,12 +1,16 @@
 1. `MiniqmcDriverFunctions<Device>` allows specialization to support device specific drivers.
 Once we allow specialization, `MiniqmcDriverFunctions<CPU>` and `MiniqmcDriverFunctions<Devices::CUDA>` will be very similar to `DMC` and `DMC_CUDA` which can go out of control quickly. This goes against a single code path we need.
-Do we need to allow all the freedom or we live with constraints (single driver, no template, no template specialization allowed).
+Do we need to allow all the freedom or we live with constraints (single driver, no template on device, no template specialization allowed).
 
 PD: I think the problem was actually people just not working in the same source i.e. in personal forks and a serious lack of collaboration in the code. As far as what a single source path means, I totally disagree. I think clear generic code and easy minimal specialization when its necessary is much easier to write and maintain that a code that defies specialization and tries to apply the same solution with the same degree of specialization everywhere.
 
+YL: `MiniqmcDriverFunctions<Devices::CUDA>` basically requires specialization of all the calls if `one_code` supports batching not just in SPO evaluation. If the driver functions are specialized, its subsequent function call may result special requirements and becomes no more interoperable.
+
 2. If a trial wavefunction (we currently have in QMCPACK) has `Jastrow<CPU>`, `Deteriminants<CUDA>` and `SPO<OpenMPoffload>` and `ParticleSet<CPU>`, what should be the appropriate `<Device>` for the driver `MiniqmcDriverFunctions`? This issue is also carried by `Crowd<Device>`. I think if we don't allow any template and specialization in the driver, this question and confusion disappears. We only allow specialization at the bottom level not drivers.
  
-PD: I think it would be cool for the driver to instantiate a graph of wavefunction components and basis functions. But I think our architecture immature enough and our needs simple enough that one enum will do. I would call your QMCPACK implementation OMPOFFLOAD. 
+PD: I think it would be cool for the driver to instantiate a graph of wavefunction components and basis functions. But I think our architecture immature enough and our needs simple enough that one enum will do. I would call your QMCPACK implementation OMPOFFLOAD.
+
+YL: The graph is generated at run time not compile time. The number and kinds of wavefunction components are dynamic and you can't make everything at compile time. Why "OMPOFFLOAD" my `Deteriminants<CUDA>` is fully CUDA and asynchronous and doesn't need OpenMP to operate.
 
 3. `Crowd` class currently flattens all the call stacks in the miniQMC, how feasible it is in a real application?
 ```
