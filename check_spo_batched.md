@@ -1,5 +1,5 @@
 ## BW calculation
-64 x N_orbitals x N_electrons x N_steps  x N_walkers/ Time.
+64 x 4 Bytes (8 Bytes for DP) x N_orbitals x N_electrons x N_steps  x N_walkers/ Time.
 
 default
 ```
