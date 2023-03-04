@@ -13,6 +13,18 @@ ctest -R test_CUDA -VV
 2: Success
 2: Function many_transfer.Register takes 98098.9 us
 2: Success
+
+OMP_NUM_THREADS=8 ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
+Filters: many_transfer.omp many_transfer.omp
+Function many_transfer.omp thread 3 takes 61471.6 us
+Function many_transfer.omp thread 0 takes 61758 us
+Function many_transfer.omp thread 5 takes 66445.4 us
+Function many_transfer.omp thread 2 takes 67582.6 us
+Function many_transfer.omp thread 6 takes 68019.5 us
+Function many_transfer.omp thread 1 takes 68206.2 us
+Function many_transfer.omp thread 7 takes 68801.1 us
+Function many_transfer.omp thread 4 takes 68909.3 us
+Success
 ```
 
 With HIP rocm 5.4.3
@@ -29,4 +41,15 @@ ctest -R test_CUDA -VV
 2: Function many_transfer.Register takes 458817 us
 2: Success
 
+OMP_NUM_THREADS=8 ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
+Filters: many_transfer.omp many_transfer.omp
+Function many_transfer.omp thread 0 takes 58970 us
+Function many_transfer.omp thread 5 takes 192411 us
+Function many_transfer.omp thread 3 takes 214016 us
+Function many_transfer.omp thread 4 takes 235596 us
+Function many_transfer.omp thread 1 takes 258230 us
+Function many_transfer.omp thread 2 takes 339739 us
+Function many_transfer.omp thread 6 takes 371941 us
+Function many_transfer.omp thread 7 takes 361895 us
+Success
 ```
