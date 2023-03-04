@@ -43,13 +43,14 @@ ctest -R test_CUDA -VV
 
 OMP_NUM_THREADS=8 ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
 Filters: many_transfer.omp many_transfer.omp
-Function many_transfer.omp thread 0 takes 58970 us
-Function many_transfer.omp thread 5 takes 192411 us
-Function many_transfer.omp thread 3 takes 214016 us
-Function many_transfer.omp thread 4 takes 235596 us
-Function many_transfer.omp thread 1 takes 258230 us
-Function many_transfer.omp thread 2 takes 339739 us
-Function many_transfer.omp thread 6 takes 371941 us
-Function many_transfer.omp thread 7 takes 361895 us
+Function many_transfer.omp thread 6 takes 158692 us
+Function many_transfer.omp thread 4 takes 227814 us
+Function many_transfer.omp thread 2 takes 245065 us
+Function many_transfer.omp thread 5 takes 258188 us
+Function many_transfer.omp thread 1 takes 288001 us
+Function many_transfer.omp thread 3 takes 334728 us
+Function many_transfer.omp thread 7 takes 346117 us
+Function many_transfer.omp thread 0 takes 351708 us
+
 Success
 ```
