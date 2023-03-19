@@ -26,6 +26,27 @@ Function many_transfer.omp thread 5 takes 59211.9 us
 Function many_transfer.omp thread 3 takes 62770.7 us
 Success
 ```
+on SLES 15.3, cudatoolkit 11.8 4xV100
+```
+2: Function many_transfer.MallocHost first run takes 99749.8 us
+2: Function many_transfer.MallocHost second run takes 98647.4 us
+2: Success
+2: Function many_transfer.omp thread 0 takes 99809.7 us
+2: Success
+2: Function many_transfer.Register takes 96057.4 us
+2: Success
+
+OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES=cores ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
+Function many_transfer.omp thread 7 takes 82686.2 us
+Function many_transfer.omp thread 5 takes 84933.5 us
+Function many_transfer.omp thread 1 takes 86521.4 us
+Function many_transfer.omp thread 2 takes 87692 us
+Function many_transfer.omp thread 3 takes 88425.9 us
+Function many_transfer.omp thread 4 takes 90242.4 us
+Function many_transfer.omp thread 6 takes 90421.7 us
+Function many_transfer.omp thread 0 takes 91704.5 us
+Success
+```
 
 With HIP. Ubuntu 20.04 RadeonVII ROCm 5.4.3
 ```
