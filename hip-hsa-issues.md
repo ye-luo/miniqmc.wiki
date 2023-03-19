@@ -98,22 +98,24 @@ Success
 ```
 
 SLES 15.3 4xMI250 5.18.13.50403-1538762 ROCm 5.4.0
+cmake -DCMAKE_CXX_COMPILER=amdclang++ -DENABLE_OFFLOAD=ON -DQMC_ENABLE_ROCM=ON ..
 ```
-2: Function many_transfer.MallocHost first run takes 356176 us
-2: Function many_transfer.MallocHost second run takes 350750 us
+2: Function many_transfer.MallocHost first run takes 401276 us
+2: Function many_transfer.MallocHost second run takes 367234 us
 2: Success
-2: Function many_transfer.omp thread 0 takes 477166 us
+2: Function many_transfer.omp thread 0 takes 750127 us
 2: Success
-2: Function many_transfer.Register takes 477076 us
+2: Function many_transfer.Register takes 477223 us
 2: Success
 
-Function many_transfer.omp thread 4 takes 9.23106e+07 us
-Function many_transfer.omp thread 2 takes 9.23196e+07 us
-Function many_transfer.omp thread 6 takes 9.23306e+07 us
-Function many_transfer.omp thread 1 takes 9.24364e+07 us
-Function many_transfer.omp thread 7 takes 9.24764e+07 us
-Function many_transfer.omp thread 3 takes 9.24958e+07 us
-Function many_transfer.omp thread 5 takes 9.2505e+07 us
-Function many_transfer.omp thread 0 takes 9.25299e+07 us
+
+Function many_transfer.omp thread 4 takes 160898 us
+Function many_transfer.omp thread 3 takes 194629 us
+Function many_transfer.omp thread 2 takes 211261 us
+Function many_transfer.omp thread 7 takes 261515 us
+Function many_transfer.omp thread 5 takes 274055 us
+Function many_transfer.omp thread 1 takes 305537 us
+Function many_transfer.omp thread 0 takes 348724 us
+Function many_transfer.omp thread 6 takes 364480 us
 Success
 ```
