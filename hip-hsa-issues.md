@@ -1,6 +1,6 @@
 # Slow cudaMemcpyAsync from pinned memory
 https://github.com/ye-luo/miniqmc/blob/16b3b55e16663a68262b679c295c770cdd4c977c/src/Platforms/tests/CUDA/many_transfer.MallocHost.cpp#L35
-With CUDA
+With CUDA. ubuntu 20.04 RTX3060 cudatoolkit 11.2 
 ```
 cmake -DCMAKE_CXX_COMPILER=clang++ -DENABLE_OFFLOAD=ON -DQMC_ENABLE_CUDA=ON -DQMC_MIXED_PRECISION=ON ..
 make -j32 test_CUDA
@@ -27,7 +27,7 @@ Function many_transfer.omp thread 3 takes 62770.7 us
 Success
 ```
 
-With HIP rocm 5.4.3
+With HIP. Ubuntu 20.04 RadeonVII ROCm 5.4.3
 ```
 cmake -DCMAKE_CXX_COMPILER=clang++ -DENABLE_OFFLOAD=ON -DQMC_ENABLE_ROCM=ON -DQMC_MIXED_PRECISION=ON ..
 make -j32 test_CUDA
