@@ -1,6 +1,7 @@
 # Slow cudaMemcpyAsync from pinned memory
 https://github.com/ye-luo/miniqmc/blob/16b3b55e16663a68262b679c295c770cdd4c977c/src/Platforms/tests/CUDA/many_transfer.MallocHost.cpp#L35
-With CUDA. ubuntu 20.04 RTX3060 cudatoolkit 11.2 
+## NVIDIA GPUs
+With CUDA. ubuntu 20.04 RTX 3060 NVIDIA driver 530.30.02, cudatoolkit 11.2 
 ```
 cmake -DCMAKE_CXX_COMPILER=clang++ -DENABLE_OFFLOAD=ON -DQMC_ENABLE_CUDA=ON -DQMC_MIXED_PRECISION=ON ..
 make -j32 test_CUDA
@@ -26,7 +27,7 @@ Function many_transfer.omp thread 5 takes 59211.9 us
 Function many_transfer.omp thread 3 takes 62770.7 us
 Success
 ```
-on SLES 15.3, cudatoolkit 11.8 4xV100
+on SLES 15.3 4xV100 NVIDIA driver 520.61.05, cudatoolkit 11.8
 ```
 2: Function many_transfer.MallocHost first run takes 99749.8 us
 2: Function many_transfer.MallocHost second run takes 98647.4 us
@@ -47,8 +48,29 @@ Function many_transfer.omp thread 6 takes 90421.7 us
 Function many_transfer.omp thread 0 takes 91704.5 us
 Success
 ```
+on SLES 15.3 A100 NVIDIA driver 520.61.05, cudatoolkit 11.8
+```
+2: Function many_transfer.MallocHost first run takes 110639 us
+2: Function many_transfer.MallocHost second run takes 107537 us
+2: Success
+2: Function many_transfer.omp thread 0 takes 110178 us
+2: Success
+2: Function many_transfer.Register takes 110068 us
+2: Success
 
-With HIP. Ubuntu 20.04 RadeonVII ROCm 5.4.3
+OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES=cores ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
+Function many_transfer.omp thread 1 takes 76164.5 us
+Function many_transfer.omp thread 0 takes 77242.9 us
+Function many_transfer.omp thread 2 takes 78176.4 us
+Function many_transfer.omp thread 7 takes 78746 us
+Function many_transfer.omp thread 6 takes 79450.8 us
+Function many_transfer.omp thread 3 takes 80627.6 us
+Function many_transfer.omp thread 5 takes 81944.5 us
+Function many_transfer.omp thread 4 takes 85835.8 us
+Success
+```
+## AMD GPUs
+With HIP. Ubuntu 20.04 RadeonVII 5.18.13.50400-1510348.20.04 ROCm 5.4.3
 ```
 cmake -DCMAKE_CXX_COMPILER=clang++ -DENABLE_OFFLOAD=ON -DQMC_ENABLE_ROCM=ON -DQMC_MIXED_PRECISION=ON ..
 make -j32 test_CUDA
