@@ -119,3 +119,49 @@ Function many_transfer.omp thread 0 takes 348724 us
 Function many_transfer.omp thread 6 takes 364480 us
 Success
 ```
+
+
+With HIP. Ubuntu 20.04 RadeonVII 6.0.5 ROCm 5.4.3
+```
+2: Function many_transfer.MallocHost first run takes 15107.3 us
+2: Function many_transfer.MallocHost second run takes 9076.4 us
+2: Success
+2: Function many_transfer.omp thread 0 takes 9197.77 us
+2: Success
+2: Function many_transfer.Register takes 8862.41 us
+2: Success
+
+OMP_NUM_THREADS=8 ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
+Filters: many_transfer.omp many_transfer.omp
+Function many_transfer.omp thread 6 takes 6435.3 us
+Function many_transfer.omp thread 1 takes 6916.97 us
+Function many_transfer.omp thread 7 takes 8017.15 us
+Function many_transfer.omp thread 0 takes 9202.68 us
+Function many_transfer.omp thread 5 takes 9973.15 us
+Function many_transfer.omp thread 2 takes 10108.2 us
+Function many_transfer.omp thread 4 takes 11263 us
+Function many_transfer.omp thread 3 takes 11400.2 us
+Success
+```
+
+With HIP. Ubuntu 20.04 RadeonVII 6.0.5 ROCm 5.5.0
+```
+2: Function many_transfer.MallocHost first run takes 53996.9 us
+2: Function many_transfer.MallocHost second run takes 50872.5 us
+2: Success
+2: Function many_transfer.omp thread 0 takes 51917.5 us
+2: Success
+2: Function many_transfer.Register takes 51015.6 us
+2: Success
+OMP_NUM_THREADS=8 ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
+Filters: many_transfer.omp many_transfer.omp
+Function many_transfer.omp thread 3 takes 11258.8 us
+Function many_transfer.omp thread 5 takes 11557 us
+Function many_transfer.omp thread 2 takes 11591.5 us
+Function many_transfer.omp thread 4 takes 11619.7 us
+Function many_transfer.omp thread 1 takes 11705.3 us
+Function many_transfer.omp thread 0 takes 11753.4 us
+Function many_transfer.omp thread 6 takes 13723.5 us
+Function many_transfer.omp thread 7 takes 14240.5 us
+Success
+```
