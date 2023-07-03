@@ -123,12 +123,15 @@ Success
 
 With HIP. Ubuntu 20.04 RadeonVII 6.0.5 ROCm 5.4.3
 ```
-2: Function many_transfer.MallocHost first run takes 370733 us
-2: Function many_transfer.MallocHost second run takes 366273 us
+2: Function many_transfer.MallocHost MallocHost takes 649601 us
+2: Function many_transfer.MallocHost first run takes 369467 us
+2: Function many_transfer.MallocHost second run takes 364645 us
 2: Success
-2: Function many_transfer.omp thread 0 takes 460270 us
+2: Function many_transfer.omp HostRegistering takes 642893 us
+2: Function many_transfer.omp thread 0 takes 458646 us
 2: Success
-2: Function many_transfer.Register takes 460785 us
+2: Function many_transfer.Register HostRegistering takes 511033 us
+2: Function many_transfer.Register enqueuing transfers takes 458827 us
 2: Success
 OMP_NUM_THREADS=8 ./src/Platforms/tests/CUDA/test_CUDA many_transfer.omp
 Filters: many_transfer.omp many_transfer.omp
