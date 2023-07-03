@@ -163,5 +163,18 @@ Function many_transfer.omp thread 1 takes 308391 us
 Function many_transfer.omp thread 7 takes 335851 us
 Function many_transfer.omp thread 0 takes 353559 us
 Success
+```
 
+With HIP. Ubuntu 20.04 RadeonVII 6.1.5 ROCm 5.6.0. **Huge regression in hipHostRegister**
+```
+2: Function many_transfer.MallocHost MallocHost takes 711982 us
+2: Function many_transfer.MallocHost first run takes 445213 us
+2: Function many_transfer.MallocHost second run takes 434111 us
+2: Success
+2: Function many_transfer.omp HostRegistering takes 2.02463e+08 us
+2: Function many_transfer.omp thread 0 takes 473702 us
+2: Success
+2: Function many_transfer.Register HostRegistering takes 5.84226e+08 us
+2: Function many_transfer.Register enqueuing transfers takes 452691 us
+2: Success
 ```
