@@ -181,3 +181,30 @@ With HIP. Ubuntu 20.04 RadeonVII 6.1.5 ROCm 5.6.0. **Huge regression in hipHostR
 2: Function many_transfer.Register enqueuing transfers takes 452691 us
 2: Success
 ```
+
+With HIP. Ubuntu 20.04 RadeonVII 6.2.4 ROCm 5.7.0. **Huge regression in hipHostRegister**, gets even worse.
+```
+2: Function many_transfer.MallocHost MallocHost takes 665996 us
+2: Function many_transfer.MallocHost first run takes 448302 us
+2: Function many_transfer.MallocHost second run takes 439975 us
+2: Success
+2: Function many_transfer.omp HostRegistering takes 2.13713e+08 us
+2: Function many_transfer.omp thread 0 takes 439091 us
+2: Success
+2: Function many_transfer.Register HostRegistering takes 7.04362e+08 us
+2: Function many_transfer.Register enqueuing transfers takes 435561 us
+2: Success
+```
+`HSA_USE_SVM=0` can restore previous behavior
+```
+2: Function many_transfer.MallocHost MallocHost takes 650504 us
+2: Function many_transfer.MallocHost first run takes 446525 us
+2: Function many_transfer.MallocHost second run takes 437787 us
+2: Success
+2: Function many_transfer.omp HostRegistering takes 635768 us
+2: Function many_transfer.omp thread 0 takes 438316 us
+2: Success
+2: Function many_transfer.Register HostRegistering takes 493474 us
+2: Function many_transfer.Register enqueuing transfers takes 438593 us
+2: Success
+```
